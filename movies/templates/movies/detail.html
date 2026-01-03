@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; margin:0; padding:20px; }
+        .container { max-width: 800px; margin:auto; background:white; padding:20px; border-radius:10px; }
+        img { width: 100%; border-radius:10px; }
+        .back { margin-top: 20px; display:block; color:#373b69; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <h1>{{ title }}</h1>
+	
+    <!-- Trailer Player -->
+	<div style="width:100%; max-width:900px; margin:auto; margin-bottom:30px;">
+	<iframe
+	id="trailerFrame"
+	width="100%"
+	height="500"
+	style="border-radius:10px;"
+ 	data-lazyloaded="1" 
+	src="https://vidsrcme.su/embed/movie/{{ movie_id }}" 
+	id="trailerFrame" loading="lazy" 
+	data-src="about:blank" 
+	scrolling="no" 
+	frameborder="0" 
+	marginwidth="0"
+	marginheight="0"
+	webkitallowfullscreen="true"
+	mozallowfullscreen="true"
+	allowfullscreen>
+
+        {% if poster_url %}
+            <img src="{{ poster_url }}" alt="{{ title }}" width="auto" height="auto">
+        {% endif %}
+	</iframe>
+
+	</div>
+
+
+        <p><strong>Rating:</strong> ⭐ {{ rating }}</p>
+        <p><strong>Release Date:</strong> {{ release_date }}</p>
+
+        <h3>Overview</h3>
+        <p>{{ overview }}</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back">← Back to Search</a>
+
+</div>
+
+</body>
+</html>
